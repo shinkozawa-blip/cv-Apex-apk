@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Cloud-synced Zero Breach operator profile and lifetime combat stats",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "callsign": { "type": "string", "description": "Player display callsign (2-20 chars)" },
+        "operatorId": { "type": "string", "description": "Selected tactical operator ID" },
+        "level": { "type": "integer", "description": "Account progression level" },
+        "xp": { "type": "integer", "description": "Total earned XP" },
+        "kills": { "type": "integer", "description": "Lifetime eliminations" },
+        "deaths": { "type": "integer", "description": "Lifetime deaths" },
+        "wins": { "type": "integer", "description": "Lifetime match victories" },
+        "matchesPlayed": { "type": "integer", "description": "Total completed matches" },
+        "activeLoadoutIndex": { "type": "integer", "description": "Currently equipped loadout slot (0-4)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "callsign", "operatorId", "level", "xp", "kills", "deaths", "wins", "matchesPlayed", "activeLoadoutIndex", "createdAt", "updatedAt"]
+    },
+    "LoadoutConfig": {
+      "title": "LoadoutConfig",
+      "description": "Saved modular weapon loadout with gunsmith attachments",
+      "type": "object",
+      "properties": {
+        "slotIndex": { "type": "integer", "description": "Loadout slot index (0-4)" },
+        "name": { "type": "string", "description": "Custom loadout name" },
+        "primaryWeaponId": { "type": "string", "description": "Primary firearm ID" },
+        "secondaryWeaponId": { "type": "string", "description": "Secondary sidearm ID" },
+        "muzzleId": { "type": "string", "description": "Muzzle attachment ID" },
+        "barrelId": { "type": "string", "description": "Barrel attachment ID" },
+        "opticId": { "type": "string", "description": "Optic attachment ID" },
+        "stockId": { "type": "string", "description": "Stock attachment ID" },
+        "underbarrelId": { "type": "string", "description": "Underbarrel attachment ID" },
+        "magazineId": { "type": "string", "description": "Magazine attachment ID" },
+        "perkId": { "type": "string", "description": "Weapon perk ID" },
+        "operatorId": { "type": "string", "description": "Equipped operator skin ID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["slotIndex", "name", "primaryWeaponId", "secondaryWeaponId", "muzzleId", "barrelId", "opticId", "stockId", "underbarrelId", "magazineId", "perkId", "operatorId", "createdAt", "updatedAt"]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "Online multiplayer tactical match room state",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string", "description": "Firebase Auth UID of the room creator" },
+        "roomCode": { "type": "string", "description": "Short 6-character join code" },
+        "roomName": { "type": "string", "description": "Display name of the lobby" },
+        "mapId": { "type": "string", "enum": ["killhouse", "overpass"], "description": "Arena map ID" },
+        "mode": { "type": "string", "enum": ["TDM", "FFA", "HARDPOINT"], "description": "Multiplayer mode" },
+        "status": { "type": "string", "enum": ["WAITING", "IN_PROGRESS", "FINISHED"], "description": "Lifecycle status of the room" },
+        "maxPlayers": { "type": "integer", "description": "Maximum players allowed (2-8)" },
+        "memberUids": { "type": "array", "description": "Bounded list of joined Firebase Auth UIDs (<=8)" },
+        "redScore": { "type": "integer", "description": "Red team score" },
+        "blueScore": { "type": "integer", "description": "Blue team score" },
+        "scoreLimit": { "type": "integer", "description": "Score target to end match" },
+        "fillBots": { "type": "boolean", "description": "Whether host fills open slots with AI bots" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["hostId", "roomCode", "roomName", "mapId", "mode", "status", "maxPlayers", "memberUids", "redScore", "blueScore", "scoreLimit", "fillBots", "createdAt", "updatedAt"]
+    },
+    "RoomPlayer": {
+      "title": "RoomPlayer",
+      "description": "Live multiplayer player transform, weapon, and score sync inside a match room",
+      "type": "object",
+      "properties": {
+        "playerId": { "type": "string", "description": "Firebase Auth UID of the player" },
+        "callsign": { "type": "string", "description": "Player callsign" },
+        "team": { "type": "string", "enum": ["RED", "BLUE"], "description": "Assigned team" },
+        "operatorId": { "type": "string", "description": "Equipped operator ID" },
+        "weaponId": { "type": "string", "description": "Active weapon ID" },
+        "muzzleId": { "type": "string", "description": "Active muzzle attachment ID" },
+        "opticId": { "type": "string", "description": "Active optic attachment ID" },
+        "posX": { "type": "number", "description": "World X coordinate" },
+        "posY": { "type": "number", "description": "World Y coordinate" },
+        "posZ": { "type": "number", "description": "World Z coordinate" },
+        "yaw": { "type": "number", "description": "Camera yaw radians" },
+        "pitch": { "type": "number", "description": "Camera pitch radians" },
+        "health": { "type": "integer", "description": "Current HP (0-100)" },
+        "kills": { "type": "integer", "description": "Match kills" },
+        "deaths": { "type": "integer", "description": "Match deaths" },
+        "alive": { "type": "boolean", "description": "Alive status" },
+        "crouching": { "type": "boolean", "description": "Crouch stance flag" },
+        "sprinting": { "type": "boolean", "description": "Sprint stance flag" },
+        "shooting": { "type": "boolean", "description": "Firing pulse flag" },
+        "ready": { "type": "boolean", "description": "Lobby ready flag" },
+        "memberUids": { "type": "array", "description": "Denormalized room member UIDs for fast rule evaluation (<=8)" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["playerId", "callsign", "team", "operatorId", "weaponId", "muzzleId", "opticId", "posX", "posY", "posZ", "yaw", "pitch", "health", "kills", "deaths", "alive", "crouching", "sprinting", "shooting", "ready", "memberUids", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private cloud-synced operator profile and progression stats"
+    },
+    "/users/{userId}/loadouts/{loadoutId}": {
+      "schema": { "$ref": "#/entities/LoadoutConfig" },
+      "description": "User's saved gunsmith weapon loadouts"
+    },
+    "/match_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/MatchRoom" },
+      "description": "Online multiplayer match lobbies and live scores"
+    },
+    "/match_rooms/{roomId}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/RoomPlayer" },
+      "description": "Real-time player transform, combat state, and loadout sync per room"
+    }
+  }
+}

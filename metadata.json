@@ -1,0 +1,6 @@
+{
+  "name": "Zero Breach",
+  "description": "Tactical 3D landscape first-person shooter with gunsmith attachments, loadouts, realistic articulated operators, customizable controls and graphics, offline bot multiplayer, and online multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
